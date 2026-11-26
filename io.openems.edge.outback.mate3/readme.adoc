@@ -1,0 +1,37 @@
+= OutBack MATE3s (read-only)
+
+Monitors an OutBack system through the SunSpec Modbus/TCP interface of its MATE3s system display.
+
+This component only reads. Every SunSpec point it uses is read-only, so it creates no Modbus write tasks.
+
+== Blocks
+
+[options="header"]
+|===
+|Model |Device |Source
+|64111 |FLEXmax charge controller status |`DefaultSunSpecModel.S_64111`
+|64115 |Radian split-phase inverter status |`OutBackRadianModel`
+|===
+
+The blocks are found by walking the SunSpec map, so the driver does not depend on fixed addresses.
+Other blocks are skipped. That includes the OutBack system block 64110, which holds network and password settings.
+
+Inverter errors and warnings appear as individual state channels, such as `SRadianErrorLowBatteryVoltage`.
+
+== Energy view
+
+`mate0` also acts as a battery with a DC charge controller, and the separate `OutBack.Mate3.GridMeter` component acts as the grid meter, so the OpenEMS UI can show energy flows.
+Both are read-only. Add a grid meter component to get grid power in the energy view.
+
+* Radian power is calculated as load minus grid power. The source values have a resolution of 0.1 kW.
+* DC battery power is Radian power minus PV power, which ignores conversion losses.
+* Energy totals are added up from power readings, so they are estimates, not utility meter figures.
+* State of charge stays undefined, because it needs a FLEXnet DC battery monitor.
+* Battery capacity comes from the configuration.
+
+== Source
+
+The Radian block follows Table 7 of OutBack's application note "SunSpec Data Blocks and the AXS Port". It has not been checked on a real unit yet, and the note warns that blocks may change.
+If the Radian block is not found, the `RadianBlockMissing` warning is set and the log lists the model IDs that were ignored.
+
+https://github.com/OpenEMS/openems/tree/develop/io.openems.edge.outback.mate3[Source Code icon:github[]]
