@@ -12,7 +12,6 @@ public class MyModbusDeviceTest {
 
 	private static final String COMPONENT_ID = "component0";
 	private static final String MODBUS_ID = "modbus0";
-	//private static final String MODBUS_TARGET = "modbustargetid"
 	
 	@Test
 	public void test() throws Exception {
@@ -22,6 +21,7 @@ public class MyModbusDeviceTest {
 				.activate(MyConfig.create() //
 						.setId(COMPONENT_ID) //
 						.setModbusId(MODBUS_ID) //
+						.setModbusTarget("(&(id=" + MODBUS_ID + ")(enabled=true))") //
 						.setType(MeterType.GRID) // 
 						.build()) //
 				.next(new TestCase()) //

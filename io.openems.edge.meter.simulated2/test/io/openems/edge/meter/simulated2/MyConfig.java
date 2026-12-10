@@ -2,6 +2,8 @@ package io.openems.edge.meter.simulated2;
 
 import io.openems.common.test.AbstractComponentConfig;
 import io.openems.common.types.MeterType;
+import io.openems.common.utils.ConfigUtils;
+
 
 @SuppressWarnings("all")
 public class MyConfig extends AbstractComponentConfig implements Config {
@@ -11,6 +13,7 @@ public class MyConfig extends AbstractComponentConfig implements Config {
 		private String modbusId = null;
 		private int modbusUnitId;
 		private MeterType type;
+		private String modbusTarget;
 		
 		private Builder() {
 		}
@@ -24,7 +27,12 @@ public class MyConfig extends AbstractComponentConfig implements Config {
 			this.modbusId = modbusId;
 			return this;
 		}
-
+		
+		public Builder setModbusTarget(String modbusTarget) {
+			this.modbusTarget = modbusTarget;
+			return this;
+		}
+		
 		public Builder setModbusUnitId(int modbusUnitId) {
 			this.modbusUnitId = modbusUnitId;
 			return this;
@@ -38,6 +46,7 @@ public class MyConfig extends AbstractComponentConfig implements Config {
 		public MyConfig build() {
 			return new MyConfig(this);
 		}
+
 	}
 
 	/**
@@ -62,6 +71,11 @@ public class MyConfig extends AbstractComponentConfig implements Config {
 	}
 
 	@Override
+	public String Modbus_target() {
+		return ConfigUtils.generateReferenceTargetFilter(this.id(), this.modbus_id());
+	}	
+
+	@Override
 	public int modbusUnitId() {
 		return this.builder.modbusUnitId;
 	}
@@ -71,9 +85,8 @@ public class MyConfig extends AbstractComponentConfig implements Config {
 		return this.builder.type;
 	}
 
-	@Override
-	public String Modbus_target() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+//	@Override
+//	public String Modbus_target() {
+//		return this.builder.modbusTarget;
+//	}
 }

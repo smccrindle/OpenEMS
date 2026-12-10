@@ -62,6 +62,7 @@ public class OutBackMate3Impl extends AbstractOpenemsSunSpecComponent implements
 	private static final List<SunSpecModelEntry> ACTIVE_MODELS = List.of(//
 			SunSpecModelEntry.create(DefaultSunSpecModel.S_64111).setPriority(Priority.LOW).setRequired(false).build(),
 			SunSpecModelEntry.create(OutBackRadianModel.S_RADIAN).setPriority(Priority.LOW).setRequired(false).build());
+			//SunSpecModelEntry.create(OutBackRadianModel.S_64118).setPriority(Priority.LOW).setRequired(false).build());
 
 	private static final int READ_FROM_MODBUS_BLOCK = 1;
 
@@ -75,6 +76,7 @@ public class OutBackMate3Impl extends AbstractOpenemsSunSpecComponent implements
 			HybridEss.ChannelId.DC_CHARGE_ENERGY);
 	private final CalculateEnergyFromPower calculateDcDischargeEnergy = new CalculateEnergyFromPower(this,
 			HybridEss.ChannelId.DC_DISCHARGE_ENERGY);
+	// Do we create a new CalculateEnergyFromPower object for State of Charge (SOC)?
 
 	@Reference(policy = DYNAMIC, policyOption = GREEDY, cardinality = OPTIONAL)
 	private volatile Timedata timedata = null;
@@ -138,6 +140,8 @@ public class OutBackMate3Impl extends AbstractOpenemsSunSpecComponent implements
 		this.map(OutBackMate3.ChannelId.BUY_POWER, S.BUY_KW);
 		this.map(OutBackMate3.ChannelId.SELL_POWER, S.SELL_KW);
 		this.map(OutBackMate3.ChannelId.CHARGE_POWER, S.CHARGE_KW);
+		// Example if mapping to a custom channel on OutBackMate3.ChannelId:
+		//this.map(OutBackMate3.ChannelId.FN_STATE_OF_CHARGE, S64118.FN_STATE_OF_CHARGE);
 	}
 
 	@Override
@@ -192,6 +196,10 @@ public class OutBackMate3Impl extends AbstractOpenemsSunSpecComponent implements
 		final var inUse = acInputState.value().get();
 		this.getGridModeChannel()
 				.setNextValue(inUse == null ? GridMode.UNDEFINED : inUse == 1 ? GridMode.ON_GRID : GridMode.OFF_GRID);
+		
+//		final Channel<Integer> fnSocChannel = this.channel(OutBackMate3.ChannelId.FN_STATE_OF_CHARGE);
+//		final var socValue = fnSocChannel.value().get();
+//		this._setSoc(socValue); // if SymmetricEss setter is available, or channel(SymmetricEss.ChannelId.SOC).setNextValue(socValue)
 	}
 
 	// Positive power counts as discharge, negative as charge

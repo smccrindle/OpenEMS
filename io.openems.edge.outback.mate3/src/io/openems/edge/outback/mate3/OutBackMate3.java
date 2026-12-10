@@ -46,6 +46,9 @@ public interface OutBackMate3 extends OpenemsComponent {
 				.unit(Unit.KILOWATT)), //
 		CHARGE_POWER(Doc.of(OpenemsType.FLOAT) //
 				.unit(Unit.KILOWATT)), //
+//		FN_STATE_OF_CHARGE(Doc.of(OpenemsType.INTEGER) //
+//				.unit(Unit.PERCENT) //
+//				.text("Battery state of charge from FLEXnet DC")), //
 		RADIAN_BLOCK_MISSING(Doc.of(Level.WARNING) //
 				.text("No Radian block found. Check the model IDs ignored in the log.")), //
 		CHARGE_CONTROLLER_BLOCK_MISSING(Doc.of(Level.WARNING) //
